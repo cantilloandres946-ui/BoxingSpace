@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestor de Tareas</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 📅 FLATPICKR CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="loginBox" style="display:none;">
+  <div class="login-container">
+    <h2>BIENVENIDO CAMPEON</h2>
+
+    <p class="motivacion">Entrena tu disciplina todos los días 🥊</p>
+    <p class="sub">Inicia sesión para continuar</p>
+
+    <div class="input-group">
+      <span>👤</span>
+      <input id="user" placeholder="Usuario">
+    </div>
+
+    <div class="input-group">
+      <span>🔒</span>
+      <input id="pass" type="password" placeholder="Contraseña">
+    </div>
+
+    <button type="button" onclick="login()" class="btn-login">Entrar</button>
+    <button type="button" onclick="registro()" class="btn-registro">Crear cuenta</button>
+  </div>
+</div>
+
+<!-- 📱 APP -->
+<div id="app">
+
+  <div class="header">
+<h2>Hola Boxeador 🥊</h2>
+    <button onclick="logout()" class="btn-salir">Salir</button>
+  </div>
+
+  <div class="top-bar">
+    <button onclick="filtrar('todas', event)">Todas</button>
+    <button onclick="filtrar('pendientes', event)">Pendientes</button>
+    <button onclick="filtrar('completadas', event)">Completadas</button>
+  </div>
+
+  <div class="layout">
+
+  <!-- 🧠 SUGERENCIAS -->
+  <div id="sugerencias"
+   class="sugerencias-box"></div>
+   <!-- 🥊 CRONÓMETRO BOXEO -->
+  <div class="boxeo-timer">
+<svg class="progreso" width="180" height="180">
+  <circle class="barra" cx="90" cy="90" r="80"></circle>
+</svg>
+    <h2 id="estado">Listo 🥊</h2>
+    <h1 id="tiempoBoxeo">03:00</h1>
+    <p id="round">Round 1</p>
+
+    <div class="controles">
+      <button onclick="iniciarBoxeo()">▶️</button>
+      <button onclick="pausarBoxeo()">⏸️</button>
+      <button onclick="resetBoxeo()">⏹️</button>
+    </div>
+
+  </div>
+
+
+  <!-- 📦 CONTENEDOR -->
+  <div class="container">
+    <h1>Gestor de Tareas</h1>
+
+    <div class="input-row">
+      <input id="inputTarea" type="text" placeholder="Nueva tarea...">
+      <button id="btnAgregar" class="btn-add" onclick="agregarTarea()">+</button>
+    </div>
+
+    <div class="opciones">
+      <input id="fechaTarea" type="text" placeholder="Selecciona fecha">
+
+      <select id="prioridadTarea">
+        <option value="baja">Baja</option>
+        <option value="media">Media</option>
+        <option value="alta">Alta</option>
+      </select>
+    </div>
+
+    <ul id="listaTareas"></ul>
+  </div>
+
+</div>
+
+<!-- 📅 FLATPICKR JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<!-- TU SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>

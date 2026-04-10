@@ -1,0 +1,1254 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #111;
+}
+
+/* 📦 CONTENEDOR */
+.container {
+  max-width: 500px;
+  margin: 60px auto;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* 🧠 TÍTULO */
+h1 {
+  text-align: center;
+  color: white;
+}
+
+/* 📝 INPUTS */
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+/* 🔥 BOTÓN */
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff7a18, #ff3d77);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+li {
+  transition: all 0.25s ease;
+  animation: aparecer 0.3s ease;
+}
+
+li:hover {
+  transform: scale(1.02);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* 📝 TEXTO */
+li span:first-child {
+  flex: 1;
+  font-size: 14px;
+}
+
+/* ✅ COMPLETADA */
+.completada {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* 🏷️ BADGE PRO */
+.badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.badge:hover {
+  transform: scale(1.1);
+}
+
+/* COLORES */
+.badge.alta {
+  background: #ff4d4d;
+}
+
+.badge.media {
+  background: #ffa500;
+}
+
+.badge.baja {
+  background: #4caf50;
+}
+
+.btn-eliminar {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  padding: 0 !important;
+
+  border-radius: 50%;
+  border: none;
+  background: #ff4d4d;
+  color: white;
+  font-size: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.btn-eliminar:hover {
+  background: #ff1a1a;
+  transform: scale(1.1);
+}
+
+/* 🎯 DRAG */
+.dragging {
+  opacity: 0.6;
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+#listaTareas li {
+  transition: all 0.25s ease;
+}
+
+/* 💫 ANIMACIÓN ENTRADA */
+li {
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(135deg, #1e1e2f, #121212);
+  }
+
+  .container {
+    background: rgba(0,0,0,0.4);
+  }
+
+  li {
+    background: rgba(255,255,255,0.1);
+    color: white;
+  }
+
+  input, select {
+    background: #222;
+    color: white;
+  }
+}
+/* 🔥 BARRA DE FILTROS */
+.barra-filtros {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+/* BOTONES */
+.barra-filtros button {
+  width: auto; /* 👈 IMPORTANTE */
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-weight: bold;
+}
+
+/* HOVER */
+.barra-filtros button:hover {
+  background: #ff3d77;
+}
+.barra-filtros .activo {
+  background: #ff3d77;
+}
+#login .container {
+  margin-top: 120px;
+}
+/* 🔥 ANIMACIÓN SUAVE */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+/* 🔔 TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #333;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  z-index: 999;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.btn-logout {
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #ff4d4d;
+  margin-bottom: 10px;
+}
+
+.btn-logout:hover {
+  background: #ff1a1a;
+}
+.btn-tema {
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: #333;
+  margin-bottom: 10px;
+}
+
+.btn-tema:hover {
+  background: #000;
+}
+/* 🔐 LOGIN PREMIUM */
+.login-container {
+  max-width: 400px;
+  margin: 120px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.login-container h2 {
+  color: white;
+  margin-bottom: 5px;
+}
+
+.login-container .sub {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* INPUTS PRO */
+.input-group {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.input-group span {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.input-group input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  width: 100%;
+}
+
+/* BOTÓN LOGIN */
+.btn-login {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-login:hover {
+  transform: scale(1.05);
+}
+
+/* BOTÓN REGISTRO */
+.btn-registro {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  cursor: pointer;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+/* 🔐 LOGIN ENTRADA */
+.fade-in {
+  animation: fadeIn 0.4s ease;
+}
+
+.fade-out {
+  animation: fadeOut 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+/* 🧲 ARRASTRAR */
+.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
+}
+
+#listaTareas li {
+  transition: all 0.25s ease;
+}
+.nueva {
+  animation: nuevaTarea 0.3s ease;
+}
+
+@keyframes nuevaTarea {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* 🔝 HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  color: white;
+}
+
+/* 🚪 BOTÓN SALIR PRO */
+.btn-salir {
+  width: auto;
+  padding: 8px 16px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+
+  color: white;
+  font-weight: bold;
+  border: none;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.btn-salir:hover {
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+  transform: scale(1.05);
+}
+.btn-salir:active {
+  transform: scale(0.95);
+}
+.btn-salir:hover {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+/* 🎛️ BARRA */
+.top-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.top-bar button {
+  width: auto;
+  padding: 8px 15px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.2);
+}
+
+/* 📦 TARJETA */
+.card {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* 🧠 TITULO */
+.card h1 {
+  text-align: center;
+  color: white;
+}
+
+/* ✏️ INPUT FILA */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.input-row input {
+  flex: 1;
+}
+
+.input-row button {
+  width: 50px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+/* ⚙️ EXTRA */
+.extra-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* 📋 LISTA */
+#listaTareas {
+  margin-top: 20px;
+  padding: 0;
+}
+
+/* 📌 ITEM */
+#listaTareas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.15);
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 10px;
+  color: white;
+}
+
+/* 🏷️ PRIORIDAD */
+.badge {
+  margin-left: 10px;
+}
+/* 👉 SWIPE */
+.swipe {
+  touch-action: pan-y;
+  transition: transform 0.2s ease;
+}
+#sugerencias {
+  margin-top: 10px;
+}
+
+.sugerencia {
+  background: rgba(255,255,255,0.2);
+  padding: 8px;
+  border-radius: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+  font-size: 13px;
+}
+/* 🤖 SUGERENCIAS PRO */
+#sugerencias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-top: 15px;
+  padding-bottom: 5px;
+}
+
+/* TARJETA */
+.sugerencia {
+  min-width: 160px;
+  padding: 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* HOVER */
+.sugerencia:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+/* CLICK */
+.sugerencia:active {
+  transform: scale(0.95);
+}
+
+/* SCROLL BONITO */
+#sugerencias::-webkit-scrollbar {
+  height: 5px;
+}
+
+#sugerencias::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+/* 🤖 SUGERENCIAS PRO */
+#sugerencias {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  margin-top: 15px;
+  padding-bottom: 5px;
+}
+
+/* TARJETA */
+.sugerencia {
+  min-width: 160px;
+  padding: 12px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  flex-shrink: 0;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* HOVER */
+.sugerencia:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+/* CLICK */
+.sugerencia:active {
+  transform: scale(0.95);
+}
+
+/* SCROLL BONITO */
+#sugerencias::-webkit-scrollbar {
+  height: 5px;
+}
+
+#sugerencias::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+.sugerencias-box {
+  max-width: 600px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sugerencia {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 12px 15px;
+  border-radius: 12px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  border-left: 4px solid #00c6ff;
+}
+
+.sugerencia:hover {
+  transform: scale(1.02);
+  background: rgba(255,255,255,0.25);
+}
+#sugerencias {
+  max-width: 500px;
+  margin: 10px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sugerencia-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.sugerencia-item:hover {
+  background: linear-gradient(135deg, #ff7a18, #ff3d77);
+  transform: translateX(5px) scale(1.02);
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-add {
+  width: 50px;
+  border-radius: 12px;
+  font-size: 20px;
+}
+
+#sugerencias {
+  margin-top: 10px;
+}
+
+.sugerencia {
+  background: rgba(255,255,255,0.15);
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+  color: white;
+}
+
+.sugerencia:hover {
+  background: #ff3d77;
+  transform: scale(1.03);
+}
+#sugerencias {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.sugerencia-card {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+
+.sugerencia-card:hover {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.2);
+}
+/* 🧠 LAYOUT GENERAL (SUGERENCIAS + APP) */
+.layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px;
+}
+
+/* 📦 CONTENEDOR PRINCIPAL */
+.layout .container {
+  margin: 0; /* quita el centrado viejo */
+}
+
+/* 🤖 SUGERENCIAS A UN LADO */
+.sugerencias-box {
+  width: 250px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+/* SCROLL BONITO */
+.sugerencias-box::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sugerencias-box::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+}
+/* 🔥 CENTRAR TODO EL LAYOUT EN PANTALLA */
+.layout {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+
+  max-width: 1000px;   /* 👈 controla el ancho total */
+  margin: 40px auto;   /* 👈 centra todo */
+}
+
+/* 📦 CONTENEDOR */
+.layout .container {
+  flex: 1;
+  max-width: 450px;
+}
+
+/* 🤖 SUGERENCIAS */
+.sugerencias-box {
+  flex: 1;
+  max-width: 300px;
+}
+.header {
+  max-width: 1000px;
+  margin: auto;
+}
+li {
+  cursor: grab;
+}
+
+.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+body.app-activa {
+  background: url("img/boxeo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 🔥 overlay oscuro PRO */
+body.app-activa::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+body.app-activa {
+  animation: fadeBg 0.5s ease;
+}
+
+@keyframes fadeBg {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+/* 🔐 FONDO SOLO LOGIN */
+body.login-activo {
+  background: url("img/login.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 🔥 OSCURECER PARA QUE SE VEA PRO */
+body.login-activo::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+background: rgba(0,0,0,0,0.6);
+  z-index: -1;
+}
+body.login-activo::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("img/humo.png");
+  background-size: cover;
+  opacity: 0.1;
+  pointer-events: none;
+}
+/* 🥊 FONDO APP (DESPUÉS DEL LOGIN) */
+body.app-activa {
+  background: url("img2/login.jpg"); /* puedes cambiar imagen después */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 🔥 OSCURECER PARA QUE SE VEA PRO */
+body.app-activa::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:rgba(0,0,0,0,0.6);
+  z-index: -1;
+}
+.login-container h2 {
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.btn-login {
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+.btn-login:hover {
+  box-shadow: 0 0 20px rgba(0, 198, 255, 0.9);
+}
+.input-group {
+  transition: 0.3s;
+}
+
+.input-group:focus-within {
+  background: rgba(255,255,255,0.3);
+  transform: scale(1.02);
+}
+.motivacion {
+  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+/* 🎯 SELECT PRO */
+#prioridadTarea {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-weight: bold;
+
+  border-radius: 12px;
+  padding: 12px;
+  padding-right: 40px;
+
+  cursor: pointer;
+
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+}
+
+/* HOVER */
+#prioridadTarea:hover {
+  background: rgba(255,255,255,0.25);
+}
+/* 📅 INPUT FECHA PRO */
+#fechaTarea {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  border: none;
+  outline: none;
+
+  transition: 0.2s;
+}
+
+/* HOVER */
+#fechaTarea:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* FOCUS */
+#fechaTarea:focus {
+  box-shadow: 0 0 10px rgba(0,198,255,0.5);
+}
+/* ➕ BOTÓN PRO */
+.btn-add {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+
+  color: white;
+  font-weight: bold;
+
+  border-radius: 12px;
+  border: none;
+
+  transition: 0.2s;
+}
+
+/* HOVER */
+.btn-add:hover {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  transform: scale(1.05);
+}
+.opciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#fechaTarea,
+#prioridadTarea {
+  flex: 1;
+}
+.btn-add {
+  box-shadow: 0 0 10px rgba(0,198,255,0.4);
+}
+
+.btn-add:hover {
+  box-shadow: 0 0 20px rgba(0,198,255,0.8);
+}
+/* 📝 INPUT TAREA PRO */
+#inputTarea {
+  background: rgba(255,255,255,0.15);
+  color: white;
+  border-radius: 12px;
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+#inputTarea:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* FOCUS */
+#inputTarea:focus {
+  box-shadow: 0 0 10px rgba(0,198,255,0.6);
+  transform: scale(1.02);
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#inputTarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+#inputTarea:focus {
+  background: rgba(255,255,255,0.3);
+}
+#prioridadTarea {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+#prioridadTarea option {
+  background: #333;
+  color: white;
+}
+.boxeo-timer {
+  text-align: center;
+  margin-top: 20px;
+  color: white;
+}
+
+#tiempoBoxeo {
+  font-size: 40px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+#estado {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+#round {
+  font-size: 14px;
+  opacity: 0.7;
+}
+/* 🔥 LAYOUT */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* 🧠 IZQUIERDA */
+#sugerencias {
+  order: 1;
+}
+
+/* 📦 CENTRO */
+.container {
+  order: 2;
+  margin: 60px 0; /* 👈 quita el centrado automático */
+}
+
+/* 🥊 DERECHA */
+.boxeo-timer {
+  order: 3;
+}
+.boxeo-timer {
+  margin-left: auto;
+}
+/* 🥊 BOTONES CRONÓMETRO PRO */
+.boxeo-timer .controles button {
+  background: linear-gradient(135deg, #ff7a18, #ff3d77);
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: auto;
+  min-width: 40px;
+}
+
+/* 🔥 HOVER */
+.boxeo-timer .controles button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 💥 CLICK */
+.boxeo-timer .controles button:active {
+  transform: scale(0.95);
+}
+/* ▶️ INICIAR */
+.boxeo-timer button:nth-child(1) {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+}
+
+/* ⏸️ PAUSA */
+.boxeo-timer button:nth-child(2) {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+/* ⏹️ RESET */
+.boxeo-timer button:nth-child(3) {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+/* 🔥 MODO PELEA */
+.boxeo-timer.pelea {
+  background: linear-gradient(135deg, #ff0000, #8b0000);
+  animation: pulso 1s infinite;
+}
+
+/* 😮‍💨 DESCANSO */
+.boxeo-timer.descanso {
+  background: linear-gradient(135deg, #004e92, #000428);
+}
+
+/* 💓 ANIMACIÓN */
+@keyframes pulso {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+/* 🥊 CRONÓMETRO CIRCULAR */
+.boxeo-timer {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%; /* 🔥 ESTO LO HACE CÍRCULO */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+  text-align: center;
+}
+.boxeo-timer h1 {
+  font-size: 28px;
+  margin: 5px 0;
+}
+
+.boxeo-timer h2 {
+  font-size: 14px;
+}
+
+.boxeo-timer p {
+  font-size: 12px;
+}
+.boxeo-timer {
+  box-shadow: 
+    inset 0 0 20px rgba(0,0,0,0,0.5),
+    0 10px 30px rgba(0,0,0,0,0.3);
+}
+/* 🥊 SVG CONTENEDOR */
+.boxeo-timer {
+  position: relative;
+}
+
+/* 🔵 CÍRCULO BASE (SUAVE) */
+.progreso .fondo {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2; /* 👈 borde suave */
+}
+/* 🔥 BARRA QUE SE CONSUME */
+.progreso .barra {
+  fill: none;
+  stroke: #ff3d77;
+  stroke-width: 3; /* 👈 MÁS DELGADO */
+  stroke-linecap: round;
+
+  transform: rotate(-90deg);
+  transform-origin: center;
+
+  stroke-dasharray: 502; /* circunferencia */
+  stroke-dashoffset: 0;
+
+  transition: stroke 0.3s;
+}
+
+/* 🥊 CENTRAR TEXTO ENCIMA */
+.boxeo-timer h1,
+.boxeo-timer h2,
+.boxeo-timer p,
+.boxeo-timer .controles {
+  position: relative;
+  z-index: 2;
+}
+/* 🥊 QUITAR FONDO Y BORDE */
+.boxeo-timer {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.barra {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 6px rgba(255, 61, 119, 0.6)); /* glow suave 🔥 */
+}
+/* 🥊 BOTONES CRONÓMETRO PRO */
+.boxeo-timer .controles button {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* 🔥 HOVER GENERAL */
+.boxeo-timer .controles button:hover {
+  transform: scale(1.15);
+}
+/* ▶️ INICIAR */
+.boxeo-timer .controles button:nth-child(1):hover {
+  background: #00c853; /* verde */
+}
+
+/* ⏸️ PAUSA */
+.boxeo-timer .controles button:nth-child(2):hover {
+  background: #ffa500; /* naranja */
+}
+
+/* ⏹️ RESET */
+.boxeo-timer .controles button:nth-child(3):hover {
+  background: #ff3d77; /* rojo */
+}
+.boxeo-timer .controles button:hover {
+  box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+.boxeo-timer .controles button {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.boxeo-timer .controles button:hover {
+  color: white;
+  transform: scale(1.1);
+}
